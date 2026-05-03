@@ -1,0 +1,16 @@
+services:
+  psql_bp:
+    image: postgres:18.3-alpine3.23
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${HEIMER_DB_DATABASE}
+      POSTGRES_USER: ${HEIMER_DB_USERNAME}
+      POSTGRES_PASSWORD: ${HEIMER_DB_PASSWORD}
+    ports:
+      - "${HEIMER_DB_PORT}:5432"
+    volumes:
+      - psql_volume_bp:/var/lib/postgresql
+
+volumes:
+  psql_volume_bp:
+    name: heimer_psql_volume_bp
